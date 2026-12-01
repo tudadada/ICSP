@@ -71,7 +71,8 @@ def test_unknown_and_changed_ctx_rejected() -> None:
     assert ext["params"]["contexts"][0]["ctx"] == ctx["ctx"]
     assert to_a2a_context_message(ctx, "ctx-1")["parts"][0]["data"]["ctx"] == ctx["ctx"]
     assert to_a2a_part(compact)["metadata"]["ctx"] == ctx["ctx"]
-    assert to_sparkplug_dbirth_context(ctx, 1700000000000)["metrics"][0]["value"] == ctx["ctx"]
+    dbirth_metrics = {m["name"]: m["value"] for m in to_sparkplug_dbirth_context(ctx, 1700000000000)["metrics"]}
+    assert dbirth_metrics["icsp/ctx"] == ctx["ctx"]
     assert any(m["name"] == "icsp/ctx" for m in to_sparkplug_metrics(compact, 1700000000000)["metrics"])
     print("PASS test_unknown_and_changed_ctx_rejected")
 
