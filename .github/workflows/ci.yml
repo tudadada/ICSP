@@ -1,0 +1,45 @@
+name: ICSP CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify v0.8.0 manifest (48/48 files)
+        run: |
+          python -c "
+          import hashlib, pathlib, subprocess
+          lines = pathlib.Path('MANIFEST.sha256').read_text(encoding='utf-8').splitlines()
+          assert len(lines) == 48, len(lines)
+          for line in lines:
+              h, rel = line.split('  ', 1)
+              raw = subprocess.check_output(['git', 'show', f'v0.8.0:{rel}'])
+              assert hashlib.sha256(raw).hexdigest() == h, rel
+          print('MANIFEST v0.8.0: 48/48 OK')
+          "
+      - name: Verify registry hash stability
+        run: |
+          python -c "
+          from icsp_payload import load_registry
+          h = load_registry('usgs_estuary@4')['_hash']
+          assert h == '8997a3d8436a0db8', h
+          print('usgs_estuary@4 hash OK:', h)
+          "
+      - name: Run all 18 tests and 6000-case golden parity
+        run: python run_tests.py
