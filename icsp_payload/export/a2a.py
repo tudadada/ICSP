@@ -112,6 +112,7 @@ def build_agent_card(
     policies: Iterable[dict] = (),
     version: str = "0.8.0",
     required: bool = False,
+    contexts: Iterable[dict] = (),
 ) -> dict:
     """Build a minimal A2A v1.0 AgentCard declaring the ICSP extension under capabilities.extensions."""
     card = {
@@ -121,7 +122,7 @@ def build_agent_card(
         "supportedInterfaces": [{"url": url, "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}],
         "defaultInputModes": ["text/plain", MEDIA_TYPE],
         "defaultOutputModes": ["text/plain", MEDIA_TYPE],
-        "capabilities": {"extensions": [agent_card_extension(registries, policies, required=required)]},
+        "capabilities": {"extensions": [agent_card_extension(registries, policies, required=required, contexts=contexts)]},
         "skills": [{"id": "icsp-state-triage", "name": "ICSP State Triage", "description": description, "tags": ["icsp"]}],
     }
     _validate_pb(card, "AgentCard")
