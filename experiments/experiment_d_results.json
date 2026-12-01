@@ -1,0 +1,33 @@
+{
+  "prereg_sha256": "ccf119ca48ecb65af57b214cfd6f61bb4b9cb110f3a6012a54de69e40d71d67b",
+  "test_n": 5622,
+  "test_pos": 470,
+  "test_base_rate": 0.0836,
+  "cal_base_rate": 0.0381,
+  "ece_raw": 0.02006,
+  "ece_cal": 0.03773,
+  "calibration_slope": {
+    "slope": 0.8099,
+    "intercept": 0.558,
+    "se_slope": 0.034,
+    "ci95_low": 0.7432,
+    "ci95_high": 0.8766
+  },
+  "brier_raw": 0.05117,
+  "brier_cal": 0.05494,
+  "brier_baseline_base_rate": 0.07868,
+  "brier_diff_cal_minus_base": -0.02374,
+  "brier_diff_ci95": [
+    -0.02703,
+    -0.02049
+  ],
+  "step6_720h_2026": {
+    "events_in_720h": 0,
+    "v1_pass_count": 156,
+    "v1_pass_pct": 21.67,
+    "v1_fn_in_pass": 0,
+    "v2_pass_count": 156,
+    "v2_pass_pct": 21.67,
+    "v2_fn_in_pass": 0
+  }
+}
