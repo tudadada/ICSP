@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICSP v0.8 Payload Profile — A2A Extension</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1f2937; }
+    code, pre { background: #f3f4f6; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    pre { padding: 1rem; overflow-x: auto; }
+    a { color: #1d4ed8; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>ICSP Payload Profile v0.8</h1>
+  <p><strong>Extension URI:</strong> <code>https://tuantrong.github.io/icsp/ext/payload/v0.8</code><br/>
+     <strong>Media Type:</strong> <code>application/vnd.icsp.payload+json</code></p>
+
+  <h2>Normative Artifacts</h2>
+  <ul>
+    <li><a href="SPEC_ICSP_v0.8.en.md">Specification (English, RFC 2119)</a></li>
+    <li><a href="payload.schema.json">Payload JSON Schema (2020-12)</a></li>
+    <li><a href="registry.schema.json">Registry JSON Schema (2020-12)</a></li>
+    <li><a href="policy.schema.json">Policy JSON Schema (2020-12)</a></li>
+  </ul>
+
+  <h2>5-Minute Quickstart</h2>
+  <pre><code>from icsp_payload import encode, load_policy, load_registry, route_message, validate_message
+from icsp_payload.export.a2a import agent_card_extension, to_a2a_message
+
+reg = load_registry("usgs_estuary@4")
+pol = load_policy("usgs_estuary_actions@1")
+payload = encode(
+    reg,
+    {"do": 4.8, "temp": 30.6, "cond": 20000, "ph": 7.9, "turb": 12},
+    model={"name": "hgb_water@1", "p_event": 0.31, "p_basis": "calibrated", "base_rate": 0.06},
+    policy=pol,
+)
+assert validate_message(payload, reg, pol) == []
+route = route_message(payload, reg, pol)
+a2a_msg = to_a2a_message(payload, message_id="msg-001")
+ext_decl = agent_card_extension([reg], [pol])</code></pre>
+</body>
+</html>

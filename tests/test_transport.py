@@ -95,7 +95,7 @@ def test_numeric_alias_roundtrip():
 def test_a2a_part_and_card():
     m = _msg()
     part = to_a2a_part(m)
-    assert part["mediaType"] == "application/icsp+json" and "kind" not in part
+    assert part["mediaType"] == "application/vnd.icsp.payload+json" and "kind" not in part
     assert from_a2a_part(part) == m
     msg = to_a2a_message(m, "uuid-1", text="water state")
     assert msg["parts"][0] == {"text": "water state"} and msg["parts"][1]["data"] == m

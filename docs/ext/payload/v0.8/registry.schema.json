@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tuantrong.github.io/icsp/ext/payload/v0.8/registry.schema.json",
+  "title": "ICSP v0.8 Registry Schema",
+  "type": "object",
+  "required": ["registry", "nets"],
+  "additionalProperties": true,
+  "properties": {
+    "registry": { "type": "string", "minLength": 1 },
+    "subject": { "type": "string" },
+    "flips_window": {
+      "type": "object",
+      "required": ["n"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "unit": { "type": "string" }
+      }
+    },
+    "provenance": { "type": "object" },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "nets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "axes"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "axes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "unit", "direction", "center", "scale_low", "scale_high", "steepness"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "label": { "type": "string" },
+                "unit": { "type": "string" },
+                "direction": { "type": "string", "enum": ["high", "low", "abs"] },
+                "center": { "type": "number" },
+                "scale_low": { "type": "number", "exclusiveMinimum": 0 },
+                "scale_high": { "type": "number", "exclusiveMinimum": 0 },
+                "steepness": { "type": "number", "exclusiveMinimum": 0 },
+                "alias": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

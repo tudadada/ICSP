@@ -91,7 +91,7 @@
      "note": "reference label only; do not use for decision-making"
     }
    },
-   "mediaType": "application/icsp+json",
+   "mediaType": "application/vnd.icsp.payload+json",
    "metadata": {
     "icsp": "0.8",
     "registry": "us_macro@4",
@@ -100,6 +100,6 @@
   }
  ],
  "extensions": [
-  "urn:icsp:ext:payload:0.8"
+  "https://tuantrong.github.io/icsp/ext/payload/v0.8"
  ]
 }

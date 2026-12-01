@@ -6,7 +6,7 @@ from .modes import key_maps
 from .registry import VALID_P_BASIS, resolve_band
 
 VERSION = "0.8"
-MEDIA_TYPE = "application/icsp+json"
+MEDIA_TYPE = "application/vnd.icsp.payload+json"
 LABEL_NOTE = "reference label only; do not use for decision-making"
 MAX_TOP_DRIVERS = 3
 

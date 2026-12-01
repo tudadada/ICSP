@@ -1,9 +1,9 @@
 {
- "uri": "urn:icsp:ext:payload:0.8",
- "description": "Emits ICSP v0.8 state payloads (application/icsp+json) as data parts.",
+ "uri": "https://tuantrong.github.io/icsp/ext/payload/v0.8",
+ "description": "Emits ICSP v0.8 state payloads (application/vnd.icsp.payload+json) as data parts.",
  "required": false,
  "params": {
-  "mediaType": "application/icsp+json",
+  "mediaType": "application/vnd.icsp.payload+json",
   "registries": [
    {
     "id": "usgs_estuary@4",

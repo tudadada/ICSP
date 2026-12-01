@@ -15,7 +15,7 @@ ICSP v0.8 chỉ quy định **nội dung phiếu trạng thái**: tóm các ch�
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Kiểu dữ liệu: `application/icsp+json`.
+Kiểu dữ liệu: `application/vnd.icsp.payload+json`.
 
 ## 1. Mức ổn định của từng phần
 
@@ -136,7 +136,7 @@ Lớp vận hành có trạng thái (`ops.py`, tùy chọn) bổ sung: phát hi�
 
 | Phong bì | Cách gói (`icsp_payload/export/`) |
 |---|---|
-| **A2A v1.0** | một Part `{"data": <phiếu>, "mediaType": "application/icsp+json", "metadata": {...}}`. Thẻ tác nhân khai báo phần mở rộng `{"uri": "urn:icsp:ext:payload:0.8", "params": {từ điển, bộ luật, mã băm}}` |
+| **A2A v1.0** | một Part `{"data": <phiếu>, "mediaType": "application/vnd.icsp.payload+json", "metadata": {...}}`. Thẻ tác nhân khai báo phần mở rộng `{"uri": "https://tuantrong.github.io/icsp/ext/payload/v0.8", "params": {từ điển, bộ luật, mã băm}}` |
 | **Sparkplug B** | phiếu đặt trong **một** chỉ số kiểu String `icsp/payload`, kèm vài chỉ số số học (`icsp/n_danger`, `icsp/p_event`, `icsp/action_band`) để hệ SCADA đọc mà không cần phân tích JSON. **Không** dùng bí danh ICSP chồng lên bí danh của Sparkplug. Mã hóa protobuf do thư viện Sparkplug của hệ thống đảm nhiệm |
 | **icsp-env/1** (tùy chọn) | `{"env", "sender", "seq", "ts", "ttl", "payload": "<chuỗi JSON đúng như đã gửi>", "sig"}`. HMAC-SHA256 ký trên `sender\nseq\nts\nttl\npayload`: **ký trên byte thô, không chuẩn hóa lại**. Bí danh số (v1, o1…) nằm trong module này |
 

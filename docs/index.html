@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ICSP — I Ching State Protocol</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1f2937; }
+    code, pre { background: #f3f4f6; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    pre { padding: 1rem; overflow-x: auto; }
+    a { color: #1d4ed8; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  </style>
+</head>
+<body>
+  <h1>ICSP — I Ching State Protocol</h1>
+  <p>Deterministic multivariate state-handoff payload profile for A2A v1.0, Sparkplug B, and edge-AI monitoring.</p>
+  <div class="card">
+    <strong>Latest Extension Version:</strong>
+    <a href="ext/payload/v0.8/">ICSP Payload Profile v0.8</a><br/>
+    <strong>Extension URI:</strong> <code>https://tuantrong.github.io/icsp/ext/payload/v0.8</code><br/>
+    <strong>Media Type:</strong> <code>application/vnd.icsp.payload+json</code>
+  </div>
+  <h2>5-Minute Quickstart</h2>
+  <pre><code>from icsp_payload import encode, load_policy, load_registry, validate_message
+from icsp_payload.export.a2a import to_a2a_part
+
+reg = load_registry("usgs_estuary@4")
+pol = load_policy("usgs_estuary_actions@1")
+msg = encode(
+    reg,
+    {"do": 4.8, "temp": 30.6, "cond": 20000, "ph": 7.9, "turb": 12},
+    model={"name": "hgb_water@1", "p_event": 0.31, "p_basis": "calibrated", "base_rate": 0.06},
+    policy=pol,
+)
+assert validate_message(msg, reg, pol) == []
+part = to_a2a_part(msg)</code></pre>
+</body>
+</html>

@@ -8,7 +8,7 @@ from typing import Iterable, List, Optional
 
 from ..encode import MEDIA_TYPE, VERSION
 
-EXTENSION_URI = f"urn:icsp:ext:payload:{VERSION}"
+EXTENSION_URI = "https://tuantrong.github.io/icsp/ext/payload/v0.8"
 
 
 def to_a2a_part(msg: dict) -> dict:
@@ -44,7 +44,7 @@ def agent_card_extension(registries: Iterable[dict], policies: Iterable[dict] = 
     """AgentExtension entry (uri, description, required, params) advertising dictionaries and policies."""
     return {
         "uri": EXTENSION_URI,
-        "description": "Emits ICSP v0.8 state payloads (application/icsp+json) as data parts.",
+        "description": f"Emits ICSP v{VERSION} state payloads ({MEDIA_TYPE}) as data parts.",
         "required": bool(required),
         "params": {
             "mediaType": MEDIA_TYPE,

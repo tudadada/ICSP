@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tuantrong.github.io/icsp/ext/payload/v0.8/policy.schema.json",
+  "title": "ICSP v0.8 Action Policy Schema",
+  "type": "object",
+  "required": ["policy", "bands", "p_basis_accepted", "auto_action_allowed"],
+  "additionalProperties": true,
+  "properties": {
+    "policy": { "type": "string", "minLength": 1 },
+    "applies_to": { "type": "string" },
+    "p_basis_accepted": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["calibrated", "reweighted", "raw"] }
+    },
+    "auto_action_allowed": { "type": "boolean" },
+    "bands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["level", "label"],
+        "properties": {
+          "level": { "type": "integer", "minimum": 0 },
+          "label": { "type": "string", "minLength": 1 },
+          "p_min": { "type": "number", "minimum": 0, "maximum": 1 },
+          "p_max": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "provenance": { "type": "object" }
+  }
+}

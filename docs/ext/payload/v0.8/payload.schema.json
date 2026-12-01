@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tuantrong.github.io/icsp/ext/payload/v0.8/payload.schema.json",
+  "title": "ICSP v0.8 Payload Schema",
+  "type": "object",
+  "required": ["icsp", "registry", "reg_hash", "as_of", "decision", "nets"],
+  "additionalProperties": false,
+  "properties": {
+    "icsp": { "const": "0.8" },
+    "registry": { "type": "string", "minLength": 1 },
+    "reg_hash": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "as_of": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "mode": { "type": "string", "enum": ["ids", "mnemonic"] },
+    "explicit_missing": { "type": "boolean" },
+    "levels": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "label": { "type": "object" },
+    "decision": {
+      "type": "object",
+      "required": ["n_danger", "n_obs", "nets_danger", "worst_net"],
+      "additionalProperties": false,
+      "properties": {
+        "p_event": { "type": "number", "minimum": 0, "maximum": 1 },
+        "p_basis": { "type": "string", "enum": ["calibrated", "reweighted", "raw"] },
+        "base_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "action_band": { "type": "integer", "minimum": 0 },
+        "policy": { "type": "string", "minLength": 1 },
+        "policy_hash": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+        "n_danger": { "type": "integer", "minimum": 0 },
+        "n_obs": { "type": "integer", "minimum": 0 },
+        "n_missing": { "type": "integer", "minimum": 0 },
+        "nets_obs": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "nets_danger": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "worst_net": { "type": ["string", "null"] },
+        "x": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "danger_leader": { "type": "string", "minLength": 1 },
+            "top_drivers": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      },
+      "dependentRequired": {
+        "p_event": ["p_basis", "model"],
+        "action_band": ["policy", "policy_hash"],
+        "policy": ["action_band", "policy_hash"],
+        "policy_hash": ["action_band", "policy"]
+      }
+    },
+    "nets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "code", "trigrams"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "code": { "type": "string", "pattern": "^[01?]{1,6}$" },
+          "trigrams": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": { "type": ["integer", "null"], "minimum": 0, "maximum": 7 }
+          },
+          "moving": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1, "maximum": 6 }
+          },
+          "flips_w": { "type": "integer", "minimum": 0 },
+          "body": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                { "type": "null" },
+                {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": { "type": "number" }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
