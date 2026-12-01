@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SUITES = ["tests/test_payload.py", "tests/test_transport.py", "tests/test_step1_schemas.py", "tests/test_parity_v07.py"]
+SUITES = ["tests/test_payload.py", "tests/test_transport.py", "tests/test_step1_schemas.py", "tests/test_a2a_v1_roundtrip.py", "tests/test_parity_v07.py"]
 
 if __name__ == "__main__":
     failed = []
