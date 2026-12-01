@@ -1,6 +1,7 @@
 """ICSP v0.8 payload contract validator (no crypto: that lives in envelope/ or the transport)."""
 from typing import Dict, Iterable, List, Optional
 
+from .context import VERSION_V09, expand_payload
 from .core import is_finite, margin, trigrams_of
 from .encode import MAX_TOP_DRIVERS, VERSION, _worst_net, danger_leader, top_drivers
 from .modes import MODES, to_axis_ids
@@ -20,13 +21,21 @@ def validate_message(
     reg: dict,
     policy: Optional[dict] = None,
     accepted_hashes: Optional[Iterable[str]] = None,
+    ctx_store: Optional[dict] = None,
 ) -> List[str]:
-    """Return a list of contract violations (empty list = valid)."""
+    """Return a list of contract violations (empty list = valid). Supports v0.8 and v0.9 ('ctx')."""
     errs = [f"Registry error: {e}" for e in validate_registry(reg)]
     if errs:
         return errs
     if not isinstance(msg, dict):
         return ["Payload must be a JSON object"]
+    if msg.get("icsp") == VERSION_V09:
+        if ctx_store is None:
+            return ["v0.9 payload requires ctx_store for provenance expansion"]
+        try:
+            msg = expand_payload(msg, ctx_store)
+        except ValueError as exc:
+            return [str(exc)]
     if msg.get("icsp") != VERSION:
         return [f"Unsupported ICSP version: {msg.get('icsp')!r}"]
     if msg.get("registry") != reg["registry"]:

@@ -37,11 +37,14 @@ def _validate_pb(obj: dict, msg_cls_name: str) -> dict:
 
 
 def to_a2a_part(msg: dict) -> dict:
-    part = {
-        "data": msg,
-        "mediaType": MEDIA_TYPE,
-        "metadata": {"icsp": msg.get("icsp"), "registry": msg.get("registry"), "reg_hash": msg.get("reg_hash")},
-    }
+    meta = {"icsp": msg.get("icsp")}
+    if "registry" in msg:
+        meta["registry"] = msg["registry"]
+    if "reg_hash" in msg:
+        meta["reg_hash"] = msg["reg_hash"]
+    if "ctx" in msg:
+        meta["ctx"] = msg["ctx"]
+    part = {"data": msg, "mediaType": MEDIA_TYPE, "metadata": meta}
     _validate_pb(part, "Part")
     return part
 
@@ -64,20 +67,41 @@ def to_a2a_message(msg: dict, message_id: str, role: str = "ROLE_AGENT", text: O
     return out
 
 
-def agent_card_extension(registries: Iterable[dict], policies: Iterable[dict] = (), required: bool = False) -> dict:
-    """AgentExtension entry (uri, description, required, params) advertising dictionaries and policies."""
+def agent_card_extension(
+    registries: Iterable[dict],
+    policies: Iterable[dict] = (),
+    required: bool = False,
+    contexts: Iterable[dict] = (),
+) -> dict:
+    """AgentExtension entry (uri, description, required, params) advertising dictionaries, policies, and contexts."""
+    params: dict = {
+        "mediaType": MEDIA_TYPE,
+        "registries": [{"id": r["registry"], "hash": r["_hash"]} for r in registries],
+        "policies": [{"id": p["policy"], "hash": p["_hash"]} for p in policies],
+    }
+    ctx_list = list(contexts)
+    if ctx_list:
+        params["contexts"] = ctx_list
     ext = {
         "uri": EXTENSION_URI,
         "description": f"Emits ICSP v{VERSION} state payloads ({MEDIA_TYPE}) as data parts.",
         "required": bool(required),
-        "params": {
-            "mediaType": MEDIA_TYPE,
-            "registries": [{"id": r["registry"], "hash": r["_hash"]} for r in registries],
-            "policies": [{"id": p["policy"], "hash": p["_hash"]} for p in policies],
-        },
+        "params": params,
     }
     _validate_pb(ext, "AgentExtension")
     return ext
+
+
+def to_a2a_context_message(ctx: dict, message_id: str, role: str = "ROLE_AGENT") -> dict:
+    """Publish an ICSP v0.9 provenance context once at the start of an A2A session."""
+    out = {
+        "messageId": message_id,
+        "role": role,
+        "parts": [{"data": ctx, "mediaType": MEDIA_TYPE, "metadata": {"icsp": ctx.get("icsp"), "ctx": ctx.get("ctx")}}],
+        "extensions": [EXTENSION_URI],
+    }
+    _validate_pb(out, "Message")
+    return out
 
 
 def build_agent_card(

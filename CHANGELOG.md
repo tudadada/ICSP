@@ -58,6 +58,14 @@ Kiểm toán ngày 2026-12-01 cho thấy hai điều:
 | Lĩnh vực | v0.7 gọn | v0.8 | Trong đó: nguồn gốc xác suất/bộ luật | Khu thử nghiệm `x` |
 |---|---|---|---|---|
 | Sepsis (18 chỉ số) | 920 | 1.117 | ~123 | ~66 |
+
+---
+
+# CHANGELOG — ICSP v0.8 → v0.9 (Session Provenance Context)
+
+- **Mới (`icsp_payload/context.py`):** `build_context()`, `compact_payload()`, `expand_payload()` gom `registry`, `reg_hash`, `model`, `p_basis`, `base_rate`, `policy`, `policy_hash` vào đối tượng ngữ cảnh `ctx` (16 hex SHA-256) khai báo 1 lần đầu phiên (`agent_card_extension` ở A2A, `DBIRTH` ở Sparkplug B, hoặc `icsp_context`).
+- **Độ dài đo trên 500 ca/lĩnh vực:** `icu_sepsis = 899.5` (ngân sách `<= 966`), `usgs_estuary = 405.3` (`<= 461`), `skab_pump = 556.9` (`<= 628`), `us_macro = 405.4` (`<= 456`).
+- **Tương thích & an toàn:** Phiếu `v0.8` đầy đủ vẫn hợp lệ; `expand_payload` khôi phục giống hệt `6.000/6.000` ca; `ctx` lạ/sai bị từ chối `100%`; thiếu `base_rate` với `calibrated` tự hạ về `raw`.
 | Nước (5 chỉ số) | 439 | 579 | ~125 | ~31 |
 | Bơm SKAB (8 chỉ số) | 598 | 769 | ~122 | ~65 |
 | Vĩ mô (6 chỉ số, không bộ luật) | 434 | 549 | ~60 | ~45 |

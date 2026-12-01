@@ -7,6 +7,7 @@ AUTO_ACTION requires BOTH RouterConfig.allow_auto_action=True AND policy.auto_ac
 from dataclasses import dataclass
 from typing import Iterable, List, Optional
 
+from .context import VERSION_V09, expand_payload
 from .modes import to_axis_ids
 from .registry import band_boundaries, resolve_band
 from .validator import validate_message
@@ -37,12 +38,17 @@ def route_message(
     config: Optional[RouterConfig] = None,
     validate: bool = True,
     accepted_hashes: Optional[Iterable[str]] = None,
+    ctx_store: Optional[dict] = None,
 ) -> dict:
     cfg = config or RouterConfig()
     if validate:
-        errors = validate_message(msg, reg, policy, accepted_hashes=accepted_hashes)
+        errors = validate_message(msg, reg, policy, accepted_hashes=accepted_hashes, ctx_store=ctx_store)
         if errors:
             return _result("REJECT_INVALID", None, False, errors, {})
+    if msg.get("icsp") == VERSION_V09:
+        if ctx_store is None:
+            return _result("REJECT_INVALID", None, False, ["v0.9 payload requires ctx_store"], {})
+        msg = expand_payload(msg, ctx_store)
 
     work = to_axis_ids(msg, reg)
     dec = work["decision"]

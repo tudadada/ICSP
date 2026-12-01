@@ -15,17 +15,35 @@ def _metric(name: str, datatype: str, value, ts: int) -> dict:
     return {"name": name, "timestamp": ts, "datatype": datatype, "value": value}
 
 
+def to_sparkplug_dbirth_context(ctx: dict, timestamp_ms: int, seq: int = 0) -> dict:
+    """Declare ICSP v0.9 provenance context inside a Sparkplug B DBIRTH payload."""
+    return {
+        "timestamp": timestamp_ms,
+        "seq": int(seq) % 256,
+        "metrics": [
+            _metric("icsp/ctx", "String", ctx["ctx"], timestamp_ms),
+            _metric("icsp/ctx_json", "String", json.dumps(ctx, ensure_ascii=False, separators=(",", ":")), timestamp_ms),
+            _metric("icsp/registry", "String", ctx["registry"], timestamp_ms),
+            _metric("icsp/reg_hash", "String", ctx["reg_hash"], timestamp_ms),
+        ],
+    }
+
+
 def to_sparkplug_metrics(msg: dict, timestamp_ms: int, seq: Optional[int] = None) -> dict:
     dec = msg["decision"]
     metrics = [
         _metric(PAYLOAD_METRIC, "String", json.dumps(msg, ensure_ascii=False, separators=(",", ":")), timestamp_ms),
-        _metric("icsp/reg_hash", "String", msg["reg_hash"], timestamp_ms),
         _metric("icsp/n_danger", "Int32", int(dec["n_danger"]), timestamp_ms),
         _metric("icsp/n_obs", "Int32", int(dec["n_obs"]), timestamp_ms),
     ]
+    if "reg_hash" in msg:
+        metrics.append(_metric("icsp/reg_hash", "String", msg["reg_hash"], timestamp_ms))
+    if "ctx" in msg:
+        metrics.append(_metric("icsp/ctx", "String", msg["ctx"], timestamp_ms))
     if "p_event" in dec:
         metrics.append(_metric("icsp/p_event", "Double", float(dec["p_event"]), timestamp_ms))
-        metrics.append(_metric("icsp/p_basis", "String", dec["p_basis"], timestamp_ms))
+        if "p_basis" in dec:
+            metrics.append(_metric("icsp/p_basis", "String", dec["p_basis"], timestamp_ms))
     if "action_band" in dec:
         metrics.append(_metric("icsp/action_band", "Int32", int(dec["action_band"]), timestamp_ms))
     if dec.get("worst_net"):
