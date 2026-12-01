@@ -1,0 +1,218 @@
+{
+ "registry": "icu_sepsis@4",
+ "subject": "ICU patient monitoring (PhysioNet 2019, hourly, last measured value carried forward)",
+ "derived_from": "icu_sepsis@3",
+ "flips_window": {
+  "n": 12,
+  "unit": "hour"
+ },
+ "provenance": {
+  "thresholds_basis": "Ngưỡng theo các tiêu chí lâm sàng phổ biến SIRS/qSOFA/SOFA",
+  "thresholds_fixed_on": "2026-11-29",
+  "fixed_before": "H8",
+  "set_by": "Dự án Kinh Dịch định lượng (Tuấn) cùng các phiên ICSP v0.5–v0.7",
+  "independently_validated": false,
+  "note": "Ngưỡng và tham số mờ giữ nguyên 100% so với icu_sepsis@3. Bảng hành động đã tách sang policies/.",
+  "source_note": "English production schema for ICSP v0.6 (identical thresholds and D1 action table to icu_sepsis@2). temp_dev = Temp - 37; wbc_dev = WBC - 8."
+ },
+ "nets": [
+  {
+   "id": "vital",
+   "label": "Vital Signs",
+   "axes": [
+    {
+     "id": "map",
+     "label": "Mean Arterial Pressure (MAP)",
+     "unit": "mmHg",
+     "direction": "low",
+     "center": 65.0,
+     "scale_low": 8.0,
+     "scale_high": 8.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "sbp",
+     "label": "Systolic Blood Pressure (SBP)",
+     "unit": "mmHg",
+     "direction": "low",
+     "center": 100.0,
+     "scale_low": 10.0,
+     "scale_high": 10.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "resp",
+     "label": "Respiratory Rate",
+     "unit": "breaths/min",
+     "direction": "high",
+     "center": 22.0,
+     "scale_low": 4.0,
+     "scale_high": 4.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "hr",
+     "label": "Heart Rate",
+     "unit": "bpm",
+     "direction": "high",
+     "center": 90.0,
+     "scale_low": 10.0,
+     "scale_high": 10.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "temp_dev",
+     "label": "Temperature Deviation from 37 degC",
+     "unit": "degC",
+     "direction": "abs",
+     "center": 1.0,
+     "scale_low": 0.5,
+     "scale_high": 0.5,
+     "steepness": 3.0
+    },
+    {
+     "id": "o2sat",
+     "label": "SpO2",
+     "unit": "%",
+     "direction": "low",
+     "center": 92.0,
+     "scale_low": 3.0,
+     "scale_high": 3.0,
+     "steepness": 3.0
+    }
+   ]
+  },
+  {
+   "id": "organ",
+   "label": "Organ & Lab Panel",
+   "axes": [
+    {
+     "id": "lactate",
+     "label": "Lactate",
+     "unit": "mmol/L",
+     "direction": "high",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "creat",
+     "label": "Creatinine",
+     "unit": "mg/dL",
+     "direction": "high",
+     "center": 1.2,
+     "scale_low": 0.4,
+     "scale_high": 0.4,
+     "steepness": 3.0
+    },
+    {
+     "id": "plt",
+     "label": "Platelets",
+     "unit": "K/uL",
+     "direction": "low",
+     "center": 150.0,
+     "scale_low": 40.0,
+     "scale_high": 40.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "bili",
+     "label": "Total Bilirubin",
+     "unit": "mg/dL",
+     "direction": "high",
+     "center": 1.2,
+     "scale_low": 0.6,
+     "scale_high": 0.6,
+     "steepness": 3.0
+    },
+    {
+     "id": "wbc_dev",
+     "label": "WBC Deviation from 8 K/uL",
+     "unit": "K/uL",
+     "direction": "abs",
+     "center": 4.0,
+     "scale_low": 2.0,
+     "scale_high": 2.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "glucose",
+     "label": "Blood Glucose",
+     "unit": "mg/dL",
+     "direction": "high",
+     "center": 140.0,
+     "scale_low": 30.0,
+     "scale_high": 30.0,
+     "steepness": 3.0
+    }
+   ]
+  },
+  {
+   "id": "gas",
+   "label": "Blood Gas & Electrolytes",
+   "axes": [
+    {
+     "id": "ph",
+     "label": "Arterial pH",
+     "unit": "",
+     "direction": "low",
+     "center": 7.35,
+     "scale_low": 0.05,
+     "scale_high": 0.05,
+     "steepness": 3.0
+    },
+    {
+     "id": "hco3",
+     "label": "Bicarbonate (HCO3)",
+     "unit": "mmol/L",
+     "direction": "low",
+     "center": 22.0,
+     "scale_low": 3.0,
+     "scale_high": 3.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "be",
+     "label": "Base Excess",
+     "unit": "mmol/L",
+     "direction": "low",
+     "center": -2.0,
+     "scale_low": 2.0,
+     "scale_high": 2.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "paco2",
+     "label": "PaCO2",
+     "unit": "mmHg",
+     "direction": "low",
+     "center": 32.0,
+     "scale_low": 4.0,
+     "scale_high": 4.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "fio2",
+     "label": "Inspired Oxygen Fraction (FiO2)",
+     "unit": "",
+     "direction": "high",
+     "center": 0.4,
+     "scale_low": 0.1,
+     "scale_high": 0.1,
+     "steepness": 3.0
+    },
+    {
+     "id": "bun",
+     "label": "Blood Urea Nitrogen (BUN)",
+     "unit": "mg/dL",
+     "direction": "high",
+     "center": 20.0,
+     "scale_low": 8.0,
+     "scale_high": 8.0,
+     "steepness": 3.0
+    }
+   ]
+  }
+ ]
+}

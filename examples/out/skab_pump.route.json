@@ -1,0 +1,16 @@
+{
+ "route": "PASS",
+ "action_band": 0,
+ "pull_body": false,
+ "reasons": [
+  "all_safe_no_moving"
+ ],
+ "metrics": {
+  "obs_ratio": 1.0,
+  "danger_frac": 0.0,
+  "moving_count": 0,
+  "max_flips_w": 0,
+  "p_event": 0.05,
+  "p_basis": "calibrated"
+ }
+}

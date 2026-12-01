@@ -1,0 +1,31 @@
+{
+ "policy": "usgs_estuary_actions@1",
+ "applies_to": "usgs_estuary",
+ "p_basis_accepted": [
+  "calibrated"
+ ],
+ "auto_action_allowed": false,
+ "bands": [
+  {
+   "level": 0,
+   "p_max": 0.25,
+   "label": "routine monitoring"
+  },
+  {
+   "level": 1,
+   "p_min": 0.25,
+   "p_max": 0.6,
+   "label": "increase monitoring frequency / prepare aeration"
+  },
+  {
+   "level": 2,
+   "p_min": 0.6,
+   "label": "urgent hypoxia alert"
+  }
+ ],
+ "provenance": {
+  "derived_from": "usgs_estuary@3 actions",
+  "note": "Ranh giới 0.25 / 0.60 được đặt cho bộ thử cân bằng 50/50 ở H9/H10, chưa hiệu chỉnh theo tỷ lệ sự kiện thật. Cần đặt lại trước khi dùng thật.",
+  "independently_validated": false
+ }
+}

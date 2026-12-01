@@ -1,0 +1,40 @@
+{
+ "uri": "urn:icsp:ext:payload:0.8",
+ "description": "Emits ICSP v0.8 state payloads (application/icsp+json) as data parts.",
+ "required": false,
+ "params": {
+  "mediaType": "application/icsp+json",
+  "registries": [
+   {
+    "id": "usgs_estuary@4",
+    "hash": "8997a3d8436a0db8"
+   },
+   {
+    "id": "icu_sepsis@4",
+    "hash": "d85f768b3850dc29"
+   },
+   {
+    "id": "skab_pump@4",
+    "hash": "e0cbdd3035c93670"
+   },
+   {
+    "id": "us_macro@4",
+    "hash": "f68125846ea30862"
+   }
+  ],
+  "policies": [
+   {
+    "id": "usgs_estuary_actions@1",
+    "hash": "9347b9b364fedb32"
+   },
+   {
+    "id": "icu_sepsis_actions@1",
+    "hash": "679eee8b27317998"
+   },
+   {
+    "id": "skab_pump_actions@1",
+    "hash": "cedda42edd70cdd8"
+   }
+  ]
+ }
+}

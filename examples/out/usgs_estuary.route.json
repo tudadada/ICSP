@@ -1,0 +1,16 @@
+{
+ "route": "LLM_DEEP_INSPECT",
+ "action_band": null,
+ "pull_body": true,
+ "reasons": [
+  "p_not_calibrated:raw"
+ ],
+ "metrics": {
+  "obs_ratio": 1.0,
+  "danger_frac": 0.4,
+  "moving_count": 0,
+  "max_flips_w": 2,
+  "p_event": 0.31,
+  "p_basis": "raw"
+ }
+}

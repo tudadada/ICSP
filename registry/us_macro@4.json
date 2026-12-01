@@ -1,0 +1,108 @@
+{
+ "registry": "us_macro@4",
+ "subject": "US Macroeconomics (monthly)",
+ "derived_from": "us_macro@3",
+ "flips_window": {
+  "n": 12,
+  "unit": "month"
+ },
+ "provenance": {
+  "thresholds_basis": "Kế thừa V3 economic_radar_v3 và V5 PREREGISTRATION.md mục 5 (ngưỡng V3 được chọn khi đã thấy dữ liệu 1977–2026)",
+  "thresholds_fixed_on": "2026-11-27",
+  "fixed_before": "V5",
+  "set_by": "Dự án Kinh Dịch định lượng (Tuấn) cùng các phiên ICSP v0.5–v0.7",
+  "independently_validated": false,
+  "note": "Ngưỡng và tham số mờ giữ nguyên 100% so với us_macro@3. Bảng hành động đã tách sang policies/.",
+  "source_note": "English production schema for ICSP v0.6 (identical thresholds to us_macro@2): lower trigram = layers 1-3 (rates, inflation); upper trigram = layers 4-6 (credit, labor, output)."
+ },
+ "nets": [
+  {
+   "id": "macro",
+   "label": "Macroeconomics",
+   "axes": [
+    {
+     "id": "curve_min18",
+     "label": "10Y-2Y Yield Spread (18m min)",
+     "unit": "%",
+     "direction": "low",
+     "center": 0.0,
+     "scale_low": 0.5,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "fed_tight12",
+     "label": "Fed 12m Tightening",
+     "unit": "pp",
+     "direction": "high",
+     "center": 1.5,
+     "scale_low": 1.5,
+     "scale_high": 1.5,
+     "steepness": 3.0
+    },
+    {
+     "id": "cpi_yoy",
+     "label": "CPI YoY Inflation",
+     "unit": "%",
+     "direction": "high",
+     "center": 4.0,
+     "scale_low": 2.0,
+     "scale_high": 2.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "baa_chg6",
+     "label": "BAA Credit Spread 6m Change",
+     "unit": "pp",
+     "direction": "high",
+     "center": 0.3,
+     "scale_low": 0.4,
+     "scale_high": 0.6,
+     "steepness": 3.0
+    },
+    {
+     "id": "sahm",
+     "label": "Sahm Unemployment Indicator",
+     "unit": "pp",
+     "direction": "high",
+     "center": 0.5,
+     "scale_low": 0.3,
+     "scale_high": 0.5,
+     "steepness": 3.0
+    },
+    {
+     "id": "indpro_yoy",
+     "label": "Industrial Production YoY",
+     "unit": "%",
+     "direction": "low",
+     "center": 0.0,
+     "scale_low": 2.0,
+     "scale_high": 3.0,
+     "steepness": 3.0
+    }
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "id": "UNRATE",
+   "label": "Unemployment Rate",
+   "unit": "%"
+  },
+  {
+   "id": "FEDFUNDS",
+   "label": "Federal Funds Rate",
+   "unit": "%"
+  },
+  {
+   "id": "T10Y2Y",
+   "label": "Current 10Y-2Y Spread",
+   "unit": "%"
+  },
+  {
+   "id": "BAA10YM",
+   "label": "Current BAA-10Y Spread",
+   "unit": "%"
+  }
+ ]
+}

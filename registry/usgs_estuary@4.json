@@ -1,0 +1,76 @@
+{
+ "registry": "usgs_estuary@4",
+ "subject": "Estuary water quality, Hackberry Bay, Louisiana (USGS 073802512, hourly)",
+ "derived_from": "usgs_estuary@3",
+ "flips_window": {
+  "n": 12,
+  "unit": "hour"
+ },
+ "provenance": {
+  "thresholds_basis": "Ngưỡng theo hiểu biết thủy sinh chung (oxy hòa tan < 6 mg/L, v.v.)",
+  "thresholds_fixed_on": "2026-11-29",
+  "fixed_before": "H7",
+  "set_by": "Dự án Kinh Dịch định lượng (Tuấn) cùng các phiên ICSP v0.5–v0.7",
+  "independently_validated": false,
+  "note": "Ngưỡng và tham số mờ giữ nguyên 100% so với usgs_estuary@3. Bảng hành động đã tách sang policies/.",
+  "source_note": "English production schema for ICSP v0.6 (identical thresholds and D1 action table to usgs_estuary@2)."
+ },
+ "nets": [
+  {
+   "id": "water",
+   "label": "Water Quality",
+   "axes": [
+    {
+     "id": "do",
+     "label": "Dissolved Oxygen",
+     "unit": "mg/L",
+     "direction": "low",
+     "center": 6.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "temp",
+     "label": "Water Temperature",
+     "unit": "degC",
+     "direction": "high",
+     "center": 30.0,
+     "scale_low": 2.0,
+     "scale_high": 2.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "cond",
+     "label": "Specific Conductance (Salinity)",
+     "unit": "uS/cm",
+     "direction": "high",
+     "center": 35000.0,
+     "scale_low": 5000.0,
+     "scale_high": 5000.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "ph",
+     "label": "pH",
+     "unit": "",
+     "direction": "low",
+     "center": 7.8,
+     "scale_low": 0.15,
+     "scale_high": 0.15,
+     "steepness": 3.0
+    },
+    {
+     "id": "turb",
+     "label": "Turbidity",
+     "unit": "FNU",
+     "direction": "high",
+     "center": 50.0,
+     "scale_low": 25.0,
+     "scale_high": 25.0,
+     "steepness": 3.0
+    }
+   ]
+  }
+ ]
+}

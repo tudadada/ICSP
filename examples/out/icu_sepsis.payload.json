@@ -1,0 +1,166 @@
+{
+ "icsp": "0.8",
+ "registry": "icu_sepsis@4",
+ "reg_hash": "d85f768b3850dc29",
+ "as_of": "2026-12-01T09:00Z",
+ "decision": {
+  "p_event": 0.41,
+  "p_basis": "reweighted",
+  "base_rate": 0.5,
+  "model": "lr_sepsis@2",
+  "n_danger": 9,
+  "n_obs": 14,
+  "n_missing": 4,
+  "nets_obs": {
+   "vital": 6,
+   "organ": 5,
+   "gas": 3
+  },
+  "nets_danger": {
+   "vital": 5,
+   "organ": 2,
+   "gas": 2
+  },
+  "worst_net": "vital",
+  "x": {
+   "danger_leader": "vital",
+   "top_drivers": [
+    "hr",
+    "temp_dev",
+    "lactate"
+   ]
+  }
+ },
+ "nets": [
+  {
+   "id": "vital",
+   "code": "111110",
+   "trigrams": [
+    7,
+    3
+   ],
+   "moving": [
+    2
+   ],
+   "body": {
+    "map": [
+     62.0,
+     3.0,
+     0.75,
+     1
+    ],
+    "sbp": [
+     98.0,
+     2.0,
+     0.65,
+     1
+    ],
+    "resp": [
+     24.0,
+     2.0,
+     0.82,
+     1
+    ],
+    "hr": [
+     104.0,
+     14.0,
+     0.99,
+     1
+    ],
+    "temp_dev": [
+     1.3,
+     0.3,
+     0.86,
+     1
+    ],
+    "o2sat": [
+     94.0,
+     -2.0,
+     0.12,
+     0
+    ]
+   }
+  },
+  {
+   "id": "organ",
+   "code": "100?10",
+   "trigrams": [
+    1,
+    null
+   ],
+   "moving": [
+    3
+   ],
+   "body": {
+    "lactate": [
+     2.6,
+     0.6,
+     0.86,
+     1
+    ],
+    "creat": [
+     1.0,
+     -0.2,
+     0.18,
+     0
+    ],
+    "plt": [
+     160.0,
+     -10.0,
+     0.32,
+     0
+    ],
+    "wbc_dev": [
+     5.0,
+     1.0,
+     0.82,
+     1
+    ],
+    "glucose": [
+     130.0,
+     -10.0,
+     0.27,
+     0
+    ]
+   }
+  },
+  {
+   "id": "gas",
+   "code": "11??0?",
+   "trigrams": [
+    null,
+    null
+   ],
+   "body": {
+    "ph": [
+     7.33,
+     0.02,
+     0.77,
+     1
+    ],
+    "hco3": [
+     21.0,
+     1.0,
+     0.73,
+     1
+    ],
+    "fio2": [
+     0.35,
+     -0.05,
+     0.18,
+     0
+    ]
+   }
+  }
+ ],
+ "label": {
+  "vital": {
+   "hexagram": 31,
+   "trigrams": [
+    "Qian",
+    "Dui"
+   ]
+  },
+  "note": "reference label only; do not use for decision-making"
+ }
+}

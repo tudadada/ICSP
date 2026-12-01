@@ -1,0 +1,112 @@
+{
+ "registry": "skab_pump@4",
+ "subject": "SKAB industrial water pump (8 sensors, z-score relative to first 100 baseline points)",
+ "derived_from": "skab_pump@3",
+ "flips_window": {
+  "n": 12,
+  "unit": "sample"
+ },
+ "provenance": {
+  "thresholds_basis": "|z| > 2 so với 100 điểm nền đầu tiên",
+  "thresholds_fixed_on": "2026-11-29",
+  "fixed_before": "H6",
+  "set_by": "Dự án Kinh Dịch định lượng (Tuấn) cùng các phiên ICSP v0.5–v0.7",
+  "independently_validated": false,
+  "note": "Ngưỡng và tham số mờ giữ nguyên 100% so với skab_pump@3. Bảng hành động đã tách sang policies/.",
+  "source_note": "English production schema for ICSP v0.6 (identical thresholds and D1 action table to skab_pump@2)."
+ },
+ "nets": [
+  {
+   "id": "mech",
+   "label": "Mechanical & Hydraulic",
+   "axes": [
+    {
+     "id": "acc1",
+     "label": "Vibration 1 (Accelerometer1RMS)",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "acc2",
+     "label": "Vibration 2 (Accelerometer2RMS)",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "pressure",
+     "label": "Pressure",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "flow",
+     "label": "Volume Flow RateRMS",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    }
+   ]
+  },
+  {
+   "id": "elec",
+   "label": "Electrical & Thermal",
+   "axes": [
+    {
+     "id": "current",
+     "label": "Current",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "voltage",
+     "label": "Voltage",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "temp",
+     "label": "Temperature",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    },
+    {
+     "id": "thermo",
+     "label": "Thermocouple",
+     "unit": "z",
+     "direction": "abs",
+     "center": 2.0,
+     "scale_low": 1.0,
+     "scale_high": 1.0,
+     "steepness": 3.0
+    }
+   ]
+  }
+ ]
+}

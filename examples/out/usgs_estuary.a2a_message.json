@@ -1,0 +1,86 @@
+{
+ "messageId": "demo-usgs_estuary",
+ "role": "ROLE_AGENT",
+ "parts": [
+  {
+   "text": "usgs_estuary state"
+  },
+  {
+   "data": {
+    "icsp": "0.8",
+    "registry": "usgs_estuary@4",
+    "reg_hash": "8997a3d8436a0db8",
+    "as_of": "2026-12-01T09:00Z",
+    "decision": {
+     "p_event": 0.31,
+     "p_basis": "raw",
+     "model": "hgb_water@1",
+     "n_danger": 2,
+     "n_obs": 5,
+     "nets_danger": {
+      "water": 2
+     },
+     "worst_net": "water",
+     "x": {
+      "top_drivers": [
+       "do",
+       "temp"
+      ]
+     }
+    },
+    "nets": [
+     {
+      "id": "water",
+      "code": "11000",
+      "trigrams": [
+       3,
+       null
+      ],
+      "flips_w": 2,
+      "body": {
+       "do": [
+        4.8,
+        1.2,
+        0.97,
+        1
+       ],
+       "temp": [
+        30.6,
+        0.6,
+        0.71,
+        1
+       ],
+       "cond": [
+        20000.0,
+        -15000.0,
+        0.0,
+        0
+       ],
+       "ph": [
+        7.9,
+        -0.1,
+        0.12,
+        0
+       ],
+       "turb": [
+        12.0,
+        -38.0,
+        0.01,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   "mediaType": "application/icsp+json",
+   "metadata": {
+    "icsp": "0.8",
+    "registry": "usgs_estuary@4",
+    "reg_hash": "8997a3d8436a0db8"
+   }
+  }
+ ],
+ "extensions": [
+  "urn:icsp:ext:payload:0.8"
+ ]
+}

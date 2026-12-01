@@ -1,0 +1,42 @@
+{
+ "timestamp": 1796115600000,
+ "metrics": [
+  {
+   "name": "icsp/payload",
+   "timestamp": 1796115600000,
+   "datatype": "String",
+   "value": "{\"icsp\":\"0.8\",\"registry\":\"us_macro@4\",\"reg_hash\":\"f68125846ea30862\",\"as_of\":\"2026-12-01T09:00Z\",\"decision\":{\"n_danger\":1,\"n_obs\":6,\"nets_danger\":{\"macro\":1},\"worst_net\":\"macro\",\"x\":{\"top_drivers\":[\"cpi_yoy\"]}},\"nets\":[{\"id\":\"macro\",\"code\":\"001000\",\"trigrams\":[4,0],\"moving\":[3],\"flips_w\":3,\"body\":{\"curve_min18\":[0.31,-0.31,0.28,0],\"fed_tight12\":[-0.58,-2.08,0.02,0],\"cpi_yoy\":[4.02,0.02,0.51,1],\"baa_chg6\":[-0.31,-0.61,0.01,0],\"sahm\":[0.0,-0.5,0.01,0],\"indpro_yoy\":[1.75,-1.75,0.15,0]}}],\"levels\":{\"UNRATE\":4.1,\"FEDFUNDS\":3.9},\"label\":{\"macro\":{\"hexagram\":4,\"trigrams\":[\"Gen\",\"Kun\"]},\"note\":\"reference label only; do not use for decision-making\"}}"
+  },
+  {
+   "name": "icsp/reg_hash",
+   "timestamp": 1796115600000,
+   "datatype": "String",
+   "value": "f68125846ea30862"
+  },
+  {
+   "name": "icsp/n_danger",
+   "timestamp": 1796115600000,
+   "datatype": "Int32",
+   "value": 1
+  },
+  {
+   "name": "icsp/n_obs",
+   "timestamp": 1796115600000,
+   "datatype": "Int32",
+   "value": 6
+  },
+  {
+   "name": "icsp/worst_net",
+   "timestamp": 1796115600000,
+   "datatype": "String",
+   "value": "macro"
+  },
+  {
+   "name": "icsp/net/macro/code",
+   "timestamp": 1796115600000,
+   "datatype": "String",
+   "value": "001000"
+  }
+ ],
+ "seq": 1
+}
