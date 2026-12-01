@@ -1,0 +1,89 @@
+{
+  "prereg_sha256": "f58c12726e7db9b3d465c7245d0f704ef23ad5ea0e717b3c73bb74a2ac05b820",
+  "vermilion_07386880_locked_test": {
+    "train_n": 3544,
+    "train_rate": 0.7909,
+    "cal_2025_n": 2799,
+    "cal_2025_rate": 0.2901,
+    "test_2026_n": 835,
+    "test_2026_pos": 776,
+    "test_2026_rate": 0.9293,
+    "static_platt_ece": 0.02873,
+    "static_platt_slope": {
+      "slope": 1.1318,
+      "intercept": 0.6518,
+      "se_slope": 0.1685,
+      "ci95_low": 0.8015,
+      "ci95_high": 1.462
+    },
+    "rolling_platt_ece": 0.02863,
+    "rolling_platt_slope": {
+      "slope": 1.1288,
+      "intercept": 0.6502,
+      "se_slope": 0.1687,
+      "ci95_low": 0.7981,
+      "ci95_high": 1.4595
+    },
+    "brier_rolling": 0.02051,
+    "brier_static": 0.02051,
+    "brier_baseline_rolling_base": 0.42542,
+    "brier_diff_roll_minus_base": -0.40491,
+    "brier_diff_ci95": [
+      -0.41863,
+      -0.39142
+    ],
+    "summer_720h_2026_07": {
+      "n": 0,
+      "events": 0,
+      "v1_pass_count": 0,
+      "v1_pass_pct": NaN,
+      "v1_fn_in_pass": 0,
+      "v2_pass_count": 0,
+      "v2_pass_pct": NaN,
+      "v2_fn_in_pass": 0
+    }
+  },
+  "hackberry_073802512_post_d_ablation": {
+    "train_n": 7394,
+    "train_rate": 0.1595,
+    "cal_2025_n": 5232,
+    "cal_2025_rate": 0.038,
+    "test_2026_n": 5622,
+    "test_2026_pos": 470,
+    "test_2026_rate": 0.0836,
+    "static_platt_ece": 0.03773,
+    "static_platt_slope": {
+      "slope": 0.8099,
+      "intercept": 0.558,
+      "se_slope": 0.034,
+      "ci95_low": 0.7432,
+      "ci95_high": 0.8766
+    },
+    "rolling_platt_ece": 0.03747,
+    "rolling_platt_slope": {
+      "slope": 0.5605,
+      "intercept": -0.0041,
+      "se_slope": 0.0236,
+      "ci95_low": 0.5143,
+      "ci95_high": 0.6066
+    },
+    "brier_rolling": 0.05743,
+    "brier_static": 0.05494,
+    "brier_baseline_rolling_base": 0.08052,
+    "brier_diff_roll_minus_base": -0.02309,
+    "brier_diff_ci95": [
+      -0.0276,
+      -0.01861
+    ],
+    "summer_720h_2026_07": {
+      "n": 720,
+      "events": 232,
+      "v1_pass_count": 8,
+      "v1_pass_pct": 1.11,
+      "v1_fn_in_pass": 2,
+      "v2_pass_count": 8,
+      "v2_pass_pct": 1.11,
+      "v2_fn_in_pass": 2
+    }
+  }
+}
