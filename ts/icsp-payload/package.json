@@ -1,0 +1,8 @@
+{
+  "name": "icsp-payload",
+  "version": "0.8.1",
+  "type": "module",
+  "description": "Zero-dependency TypeScript implementation of ICSP v0.8/v0.9 Payload Profile",
+  "license": "Apache-2.0",
+  "main": "./src/index.ts"
+}

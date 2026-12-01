@@ -14,6 +14,7 @@ SUITES = [
     "tests/test_a2a_v1_roundtrip.py",
     "tests/test_step3_context.py",
     "tests/test_step4_sparkplug_pb.py",
+    "tests/test_step5_conformance.py",
     "tests/test_parity_v07.py",
 ]
 
