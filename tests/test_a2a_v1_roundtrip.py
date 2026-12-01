@@ -40,7 +40,7 @@ def test_official_sdk_parses_all_domain_examples() -> None:
     for name in ("usgs_estuary", "icu_sepsis", "skab_pump", "us_macro"):
         msg_dict = json.load(open(os.path.join(odir, f"{name}.a2a_message.json"), encoding="utf-8"))
         msg_pb = ParseDict(msg_dict, T.Message())
-        assert msg_pb.role == T.ROLE_AGENT
+        assert msg_pb.role == T.Role.ROLE_AGENT
         assert EXTENSION_URI in msg_pb.extensions
     print("PASS test_official_sdk_parses_all_domain_examples (4/4 domains + AgentCard)")
 
@@ -88,15 +88,15 @@ def test_extension_activation_and_task_states() -> None:
 
     # Verify all 5 router routes map to valid A2A v1.0 TaskState enums
     expected_states = {
-        "PASS": T.TASK_STATE_COMPLETED,
-        "LLM_DEEP_INSPECT": T.TASK_STATE_WORKING,
-        "PROPOSE_ACTION": T.TASK_STATE_INPUT_REQUIRED,
-        "ESCALATE_MISSING": T.TASK_STATE_INPUT_REQUIRED,
-        "REJECT_INVALID": T.TASK_STATE_REJECTED,
+        "PASS": T.TaskState.TASK_STATE_COMPLETED,
+        "LLM_DEEP_INSPECT": T.TaskState.TASK_STATE_WORKING,
+        "PROPOSE_ACTION": T.TaskState.TASK_STATE_INPUT_REQUIRED,
+        "ESCALATE_MISSING": T.TaskState.TASK_STATE_INPUT_REQUIRED,
+        "REJECT_INVALID": T.TaskState.TASK_STATE_REJECTED,
     }
     for route_name, enum_val in expected_states.items():
         ts_name = route_to_task_state(route_name)
-        assert getattr(T, ts_name) == enum_val
+        assert getattr(T.TaskState, ts_name) == enum_val
 
     # Also verify live router outputs map cleanly
     rr_pass = route_message(msg, reg, pol)
