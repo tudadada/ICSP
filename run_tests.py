@@ -17,6 +17,7 @@ SUITES = [
     "tests/test_step5_conformance.py",
     "tests/test_step6_demo_a2a.py",
     "tests/test_step7_experiment_d.py",
+    "tests/test_step8_experiment_a.py",
     "tests/test_parity_v07.py",
 ]
 
