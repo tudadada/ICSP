@@ -1,0 +1,31 @@
+{
+ "policy": "skab_pump_actions@1",
+ "applies_to": "skab_pump",
+ "p_basis_accepted": [
+  "calibrated"
+ ],
+ "auto_action_allowed": false,
+ "bands": [
+  {
+   "level": 0,
+   "p_max": 0.25,
+   "label": "continue normal operation"
+  },
+  {
+   "level": 1,
+   "p_min": 0.25,
+   "p_max": 0.6,
+   "label": "inspect pump"
+  },
+  {
+   "level": 2,
+   "p_min": 0.6,
+   "label": "emergency shutdown"
+  }
+ ],
+ "provenance": {
+  "derived_from": "skab_pump@3 actions",
+  "note": "Ranh giới 0.25 / 0.60 được đặt cho bộ thử cân bằng 50/50 ở H9/H10, chưa hiệu chỉnh theo tỷ lệ sự kiện thật. Cần đặt lại trước khi dùng thật.",
+  "independently_validated": false
+ }
+}

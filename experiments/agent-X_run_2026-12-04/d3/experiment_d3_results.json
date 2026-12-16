@@ -1,0 +1,26 @@
+{
+  "prereg_sha256": "a9fcabc29fa8fbae1425a1aa70a58e02017284ecb37b6c03f7467a0748b2a394",
+  "k": 1.0,
+  "hackberry_2025": {
+    "n": 5232,
+    "events": 199,
+    "base_rate_2024": 0.1595,
+    "v08_pass": 1594,
+    "v08_fn_in_pass": 12,
+    "v09_pass": 152,
+    "v09_fn_in_pass": 0,
+    "moved_pass_to_inspect": 1442,
+    "v09_keeps_pct_of_v08_pass": 9.5
+  },
+  "vermilion_2025": {
+    "n": 2799,
+    "events": 812,
+    "base_rate_2024": 0.7909,
+    "v08_pass": 10,
+    "v08_fn_in_pass": 6,
+    "v09_pass": 0,
+    "v09_fn_in_pass": 0,
+    "moved_pass_to_inspect": 10,
+    "v09_keeps_pct_of_v08_pass": 0.0
+  }
+}

@@ -1,12 +1,19 @@
-# Demo A2A v1.0 (Bước 6 — Cổng G2)
+# ICSP local A2A demo
 
-Hai tác nhân chạy thật qua HTTP JSON-RPC theo đặc tả A2A v1.0 (`a2a-sdk==1.0.3`):
-- **Tác nhân A** ([agent_a.py](agent_a.py)): phát lại 30 ngày liên tục (`720` giờ) dữ liệu `USGS 073802512`, đóng gói `ICSP v0.9` (`ctx`) trong `A2A Message` kèm header `A2A-Extensions`.
-- **Tác nhân B** ([agent_b.py](agent_b.py)): phục vụ `/.well-known/agent-card.json` và `/a2a`, kiểm hợp lệ qua `a2a.types.Message`, định tuyến bằng `StatefulRouter`, ghi `audit_log.jsonl`.
+From the repository root with Python 3.11:
 
-## Cách chạy lại
-```bash
-python demo_a2a/run_demo.py
-# Hoặc duyệt từng ca bằng tay:
-python demo_a2a/run_demo.py --interactive
+```sh
+python -m pip install -r demo_a2a/requirements.txt
+python demo_a2a/run_demo.py --audit demo-audit.jsonl
 ```
+
+Agent A generates 720 repeatable synthetic hourly measurements and sends
+ICSP v0.9 messages over local HTTP JSON-RPC. Agent B serves an Agent Card,
+validates and routes the messages, and checks five failure scenarios.
+There are no live sensors or external model calls. Add `--interactive` to
+record operator decisions manually. The default review mode is simulated.
+The audit option creates a new file. Without that option the run leaves
+the repository's archived audit log alone.
+
+For the offline sales demo, open [ICSP-Demo.html](../docs/ICSP-Demo.html).
+For historical evaluation or a station export, see [the water pilot guide](../pilot/README.md).

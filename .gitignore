@@ -3,3 +3,22 @@ __pycache__/
 *$py.class
 .pytest_cache/
 .env
+
+# Secrets (additional)
+.env.*
+*.key
+*.pem
+
+# Third-party benchmark data (see data/README.md)
+benchmarks/data/
+data/physionet2019/
+data/skab/
+
+# Archives
+*.zip
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+debug.log

@@ -61,3 +61,14 @@ print(route_message(msg, reg, pol)["route"])   # LLM_DEEP_INSPECT (vì xác su�
 - Ranh giới bộ luật 0.25/0.60 đặt cho bộ thử cân bằng 50/50, **chưa phù hợp tỷ lệ thật**.
 - Chưa có bằng chứng ICSP giúp AI quyết định tốt hơn JSON có **cùng thông tin**; đó là thử nghiệm A.
 - Phiếu v0.8 dài hơn v0.7 khoảng 21–32%, do phải ghi nguồn gốc xác suất và bộ luật.
+
+---
+
+## Ghi chú · Notes
+
+- Các định danh `agent-X`, `flash`, `flash_lite`, `antigravity` trong `experiments/` là **nhãn điều kiện thí nghiệm**, không phải tuyên bố tác giả. Xem [NOTICE-AGENTS.md](NOTICE-AGENTS.md).
+- Dữ liệu bên thứ ba không đóng gói trong repo. Xem [data/README.md](data/README.md).
+- Giấy phép / Licence: mã nguồn Apache-2.0 (`LICENSE`); tài liệu và báo cáo nghiên cứu CC BY 4.0 (`LICENSE-DOCS`).
+
+- The identifiers `agent-X`, `flash`, `flash_lite` and `antigravity` under `experiments/` are **experimental condition labels**, not authorship claims. See [NOTICE-AGENTS.md](NOTICE-AGENTS.md).
+- Third-party data is not bundled here. See [data/README.md](data/README.md).

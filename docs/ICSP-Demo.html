@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICSP | Water Monitoring Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#10191c;--panel:#182529;--line:#34464a;--muted:#b0c3c5;--mint:#9af2ce;--ink:#f1f8f7;--amber:#ffd398}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#21453f,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 60px}header{border-bottom:1px solid var(--line);padding-bottom:16px;display:flex;justify-content:space-between;gap:16px}header strong{letter-spacing:.18em;color:var(--mint)}header span,small,.muted{color:var(--muted)}h1{font-size:clamp(2.3rem,6vw,4.7rem);line-height:1.06;letter-spacing:-.06em;margin:38px 0 12px;max-width:800px}h2{font-size:1.12rem;margin:0 0 1rem}p{margin:0 0 1rem}.intro{max-width:640px;color:var(--muted);font-size:1.13rem}.scenarios{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 15px}button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer}button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}button:hover{border-color:var(--mint)}button:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.button-primary{background:var(--mint);color:#14251f;border-color:var(--mint);font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0}.readings{list-style:none;padding:0;margin:0}.readings li{display:grid;grid-template-columns:1.3fr 1fr auto;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}.readings li:last-child{border:0}.code,pre,.route{font-family:ui-monospace,Consolas,monospace}.code{color:var(--mint)}.flag{color:var(--amber)}.route{color:var(--mint);font-size:clamp(1rem,3vw,1.55rem);overflow-wrap:anywhere}.review{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}[hidden]{display:none!important}details{margin-top:14px}summary{cursor:pointer;font-weight:600}pre{font-size:.83rem;max-height:420px;overflow:auto;background:var(--bg);padding:14px;border-radius:8px}footer{margin-top:22px;color:var(--muted)}@media(max-width:690px){.grid{grid-template-columns:1fr}main{padding:23px 15px 40px}.readings li{font-size:.9rem}}
+</style>
+</head>
+<body><main>
+<header><strong>ICSP</strong><span>Water monitoring · Offline demo</span></header>
+<h1>From sensor readings to a decision you can trace.</h1>
+<p class="intro">See how one monitoring agent hands off water-quality readings and how a receiving agent decides what needs an operator’s attention.</p>
+<nav class="scenarios" aria-label="Demo scenarios">
+<button type="button" data-case="routine" aria-pressed="true">Routine readings</button>
+<button type="button" data-case="oxygen" aria-pressed="false">Low oxygen</button>
+<button type="button" data-case="raw" aria-pressed="false">Uncalibrated score</button>
+<button type="button" data-case="missing" aria-pressed="false">Missing readings</button>
+</nav>
+<div class="grid">
+<section class="panel"><h2>Sending agent · Station monitor</h2><ul class="readings" id="readings"></ul><p>State code <strong class="code" id="code"></strong></p><button class="button-primary" type="button" id="send">Send handoff</button></section>
+<section class="panel"><h2>Receiving agent · Operations</h2><div aria-live="polite"><p class="route" id="route"></p><p id="reason" class="muted"></p></div>
+<div class="review" id="review" hidden><button type="button" id="approve">Approve recommendation</button><button type="button" id="decline">Decline</button></div>
+<p aria-live="polite" id="audit"></p></section>
+</div>
+<details><summary>Inspect the outgoing A2A message</summary><pre id="wire"></pre></details>
+<footer><small>Synthetic inputs and illustrative probabilities. Routing results were generated using the ICSP Python implementation and are replayed here. Review decisions stay in this browser session. No live station, LLM call, or equipment control.</small></footer>
+<script type="application/json" id="fixtures">{"routine":{"message":{"messageId":"demo-routine","role":"ROLE_AGENT","parts":[{"data":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8","as_of":"2026-12-08T09:00:00Z","decision":{"p_event":0.02,"p_basis":"calibrated","base_rate":0.0381,"model":"demo_scenario@1","action_band":0,"policy":"usgs_estuary_actions@2","policy_hash":"86000e0c6a948789","n_danger":0,"n_obs":5,"nets_danger":{"water":0},"worst_net":null},"nets":[{"id":"water","code":"00000","trigrams":[0,null],"body":{"do":[8.8,-2.8,0.0,0],"temp":[22.0,-8.0,0.0,0],"cond":[18000.0,-17000.0,0.0,0],"ph":[8.2,-0.4,0.0,0],"turb":[12.0,-38.0,0.01,0]}}]},"mediaType":"application/vnd.icsp.payload+json","metadata":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8"}}],"extensions":["https://tuantrong.github.io/icsp/ext/payload/v0.8"]},"code":"00000","readings":[{"label":"Dissolved oxygen","unit":"mg/L","value":8.8,"state":"0"},{"label":"Water temperature","unit":"\u00b0C","value":22,"state":"0"},{"label":"Conductance","unit":"\u00b5S/cm","value":18000,"state":"0"},{"label":"pH","unit":"","value":8.2,"state":"0"},{"label":"Turbidity","unit":"FNU","value":12,"state":"0"}],"result":{"route":"PASS","action_band":0,"pull_body":false,"reasons":["all_safe_no_moving"],"metrics":{"obs_ratio":1.0,"danger_frac":0.0,"moving_count":0,"max_flips_w":0,"p_event":0.02,"p_basis":"calibrated"}}},"oxygen":{"message":{"messageId":"demo-oxygen","role":"ROLE_AGENT","parts":[{"data":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8","as_of":"2026-12-08T09:00:00Z","decision":{"p_event":0.42,"p_basis":"calibrated","base_rate":0.0381,"model":"demo_scenario@1","action_band":2,"policy":"usgs_estuary_actions@2","policy_hash":"86000e0c6a948789","n_danger":1,"n_obs":5,"nets_danger":{"water":1},"worst_net":"water"},"nets":[{"id":"water","code":"10000","trigrams":[1,null],"body":{"do":[4.5,1.5,0.99,1],"temp":[22.0,-8.0,0.0,0],"cond":[18000.0,-17000.0,0.0,0],"ph":[8.2,-0.4,0.0,0],"turb":[12.0,-38.0,0.01,0]}}]},"mediaType":"application/vnd.icsp.payload+json","metadata":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8"}}],"extensions":["https://tuantrong.github.io/icsp/ext/payload/v0.8"]},"code":"10000","readings":[{"label":"Dissolved oxygen","unit":"mg/L","value":4.5,"state":"1"},{"label":"Water temperature","unit":"\u00b0C","value":22,"state":"0"},{"label":"Conductance","unit":"\u00b5S/cm","value":18000,"state":"0"},{"label":"pH","unit":"","value":8.2,"state":"0"},{"label":"Turbidity","unit":"FNU","value":12,"state":"0"}],"result":{"route":"PROPOSE_ACTION","action_band":2,"pull_body":false,"reasons":["calibrated_clear_signal","human_approval_required"],"metrics":{"obs_ratio":1.0,"danger_frac":0.2,"moving_count":0,"max_flips_w":0,"p_event":0.42,"p_basis":"calibrated"}}},"raw":{"message":{"messageId":"demo-raw","role":"ROLE_AGENT","parts":[{"data":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8","as_of":"2026-12-08T09:00:00Z","decision":{"p_event":0.42,"p_basis":"raw","model":"demo_scenario@1","n_danger":1,"n_obs":5,"nets_danger":{"water":1},"worst_net":"water"},"nets":[{"id":"water","code":"10000","trigrams":[1,null],"body":{"do":[4.5,1.5,0.99,1],"temp":[22.0,-8.0,0.0,0],"cond":[18000.0,-17000.0,0.0,0],"ph":[8.2,-0.4,0.0,0],"turb":[12.0,-38.0,0.01,0]}}]},"mediaType":"application/vnd.icsp.payload+json","metadata":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8"}}],"extensions":["https://tuantrong.github.io/icsp/ext/payload/v0.8"]},"code":"10000","readings":[{"label":"Dissolved oxygen","unit":"mg/L","value":4.5,"state":"1"},{"label":"Water temperature","unit":"\u00b0C","value":22,"state":"0"},{"label":"Conductance","unit":"\u00b5S/cm","value":18000,"state":"0"},{"label":"pH","unit":"","value":8.2,"state":"0"},{"label":"Turbidity","unit":"FNU","value":12,"state":"0"}],"result":{"route":"LLM_DEEP_INSPECT","action_band":null,"pull_body":true,"reasons":["p_not_calibrated:raw"],"metrics":{"obs_ratio":1.0,"danger_frac":0.2,"moving_count":0,"max_flips_w":0,"p_event":0.42,"p_basis":"raw"}}},"missing":{"message":{"messageId":"demo-missing","role":"ROLE_AGENT","parts":[{"data":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8","as_of":"2026-12-08T09:00:00Z","decision":{"p_event":0.02,"p_basis":"calibrated","base_rate":0.0381,"model":"demo_scenario@1","action_band":0,"policy":"usgs_estuary_actions@2","policy_hash":"86000e0c6a948789","n_danger":0,"n_obs":2,"n_missing":3,"nets_obs":{"water":2},"nets_danger":{"water":0},"worst_net":null},"nets":[{"id":"water","code":"00???","trigrams":[null,null],"body":{"do":[8.8,-2.8,0.0,0],"temp":[22.0,-8.0,0.0,0]}}]},"mediaType":"application/vnd.icsp.payload+json","metadata":{"icsp":"0.8","registry":"usgs_estuary@4","reg_hash":"8997a3d8436a0db8"}}],"extensions":["https://tuantrong.github.io/icsp/ext/payload/v0.8"]},"code":"00???","readings":[{"label":"Dissolved oxygen","unit":"mg/L","value":8.8,"state":"0"},{"label":"Water temperature","unit":"\u00b0C","value":22,"state":"0"},{"label":"Conductance","unit":"\u00b5S/cm","value":null,"state":"?"},{"label":"pH","unit":"","value":null,"state":"?"},{"label":"Turbidity","unit":"FNU","value":null,"state":"?"}],"result":{"route":"ESCALATE_MISSING","action_band":0,"pull_body":false,"reasons":["low_observation_ratio:0.40"],"metrics":{"obs_ratio":0.4,"danger_frac":0.0,"moving_count":0,"max_flips_w":0,"p_event":0.02,"p_basis":"calibrated"}}}}</script>
+<script>
+const fixtures = JSON.parse(document.querySelector("#fixtures").textContent);
+const controls = [...document.querySelectorAll("[data-case]")];
+const ui = Object.fromEntries(["readings","code","send","route","reason","review","approve","decline","audit","wire"].map(id => [id,document.getElementById(id)]));
+const explanations = {
+  PASS: "All five readings are within the demo thresholds. The illustrative probability meets the rules for routine logging.",
+  PROPOSE_ACTION: "Dissolved oxygen is below the demo threshold. The receiving agent recommends operator review.",
+  LLM_DEEP_INSPECT: "The score is marked raw. The receiver routes it for deeper review before relying on it.",
+  ESCALATE_MISSING: "Only two of five readings are present. The receiver asks the operator to investigate the missing data.",
+};
+let selected;
+let reviewPending = false;
+function select(key) {
+  selected = fixtures[key];
+  controls.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.case === key)));
+  ui.readings.replaceChildren(...selected.readings.map(({label, value, unit, state}) => {
+    const row = document.createElement("li");
+    const name = document.createElement("span");
+    const reading = document.createElement("strong");
+    const flag = document.createElement("span");
+    name.textContent = label;
+    reading.textContent = value === null ? "—" : [value.toLocaleString("en-US"), unit].filter(Boolean).join(" ");
+    flag.textContent = {"0":"In range","1":"Threshold crossed","?":"Missing"}[state];
+    if (state !== "0") flag.className = "flag";
+    row.append(name, reading, flag);
+    return row;
+  }));
+  ui.code.textContent = selected.code;
+  ui.wire.textContent = JSON.stringify(selected.message, null, 2);
+  reviewPending = false;
+  ui.review.hidden = true;
+  ui.route.textContent = "Ready to receive";
+  ui.reason.textContent = "Send the handoff to replay the receiving agent’s routing decision.";
+  ui.audit.textContent = "";
+}
+function send() {
+  const {route} = selected.result;
+  reviewPending = route === "PROPOSE_ACTION";
+  ui.route.textContent = route;
+  ui.reason.textContent = explanations[route];
+  ui.review.hidden = !reviewPending;
+  ui.audit.textContent = reviewPending ? "Awaiting operator decision." : "Route recorded for this demonstration.";
+}
+function record(decision) {
+  if (!reviewPending) return;
+  reviewPending = false;
+  ui.audit.textContent = "Operator decision recorded: " + decision + ". No equipment command was sent.";
+  ui.review.hidden = true;
+  ui.send.focus();
+}
+controls.forEach(button => button.addEventListener("click", () => select(button.dataset.case)));
+ui.send.addEventListener("click", send);
+ui.approve.addEventListener("click", () => record("approved"));
+ui.decline.addEventListener("click", () => record("declined"));
+select("routine");
+</script>
+</main></body></html>

@@ -1,0 +1,39 @@
+{
+ "policy": "usgs_estuary_actions@2",
+ "applies_to": "usgs_estuary",
+ "p_basis_accepted": [
+  "calibrated"
+ ],
+ "auto_action_allowed": false,
+ "bands": [
+  {
+   "level": 0,
+   "p_max": 0.1,
+   "label": "routine monitoring"
+  },
+  {
+   "level": 1,
+   "p_min": 0.1,
+   "p_max": 0.25,
+   "label": "increase monitoring frequency / prepare aeration"
+  },
+  {
+   "level": 2,
+   "p_min": 0.25,
+   "label": "urgent hypoxia alert"
+  }
+ ],
+ "provenance": {
+  "derived_from": "usgs_estuary_actions@1",
+  "experiment": "Experiment D (Step 7)",
+  "calibration_split": "USGS Hackberry 073802512 (2025-01-01..2025-12-31, n=5220, pos=199, base_rate=0.0381)",
+  "calibration_method": "Platt scaling on 2024 LogisticRegression(C=0.2) logits",
+  "level0_pass_rate_cal_pct": 29.4,
+  "level0_missed_events_cal": 12,
+  "level0_sensitivity_cal_pct": 94.0,
+  "level2_false_alarms_per_1000_non_events_cal": 24.5,
+  "approved_by": "project_owner (Step 7 Experiment D)",
+  "approved_at": "2026-12-01",
+  "independently_validated": false
+ }
+}

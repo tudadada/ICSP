@@ -1,0 +1,207 @@
+{
+  "models": [
+    "agent-X-subagents"
+  ],
+  "complete_cases": 300,
+  "by_domain_counts": {
+    "usgs_estuary": 100,
+    "skab_pump": 100,
+    "icu_sepsis": 100
+  },
+  "condition_means": {
+    "J+": {
+      "h_a1_acc": 0.9567,
+      "h_a2_brier": 0.1285,
+      "h_a3_worst": 0.9967,
+      "h_a3_missing": 1.0,
+      "h_a4_tokens": 0.0,
+      "h_a4_chars": 1119.5
+    },
+    "J++": {
+      "h_a1_acc": 0.8933,
+      "h_a2_brier": 0.1393,
+      "h_a3_worst": 0.9967,
+      "h_a3_missing": 1.0,
+      "h_a4_tokens": 0.0,
+      "h_a4_chars": 1242.5933
+    },
+    "I": {
+      "h_a1_acc": 0.6867,
+      "h_a2_brier": 0.1736,
+      "h_a3_worst": 0.94,
+      "h_a3_missing": 1.0,
+      "h_a4_tokens": 0.0,
+      "h_a4_chars": 2285.5633
+    },
+    "I-": {
+      "h_a1_acc": 0.6767,
+      "h_a2_brier": 0.2032,
+      "h_a3_worst": 0.99,
+      "h_a3_missing": 1.0,
+      "h_a4_tokens": 0.0,
+      "h_a4_chars": 2286.5633
+    }
+  },
+  "primary_I_vs_Jpp_holm": {
+    "h_a1_acc": {
+      "mean_a": 0.6867,
+      "mean_b": 0.8933,
+      "diff_a_minus_b": -0.2067,
+      "ci95": [
+        -0.25,
+        -0.16
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.0025
+    },
+    "h_a2_brier": {
+      "mean_a": 0.1736,
+      "mean_b": 0.1393,
+      "diff_a_minus_b": 0.0343,
+      "ci95": [
+        0.0176,
+        0.0494
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.0025
+    },
+    "h_a3_worst": {
+      "mean_a": 0.94,
+      "mean_b": 0.9967,
+      "diff_a_minus_b": -0.0567,
+      "ci95": [
+        -0.0833,
+        -0.0333
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.0025
+    },
+    "h_a3_missing": {
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff_a_minus_b": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    "h_a4_chars": {
+      "mean_a": 2285.5633,
+      "mean_b": 1242.5933,
+      "diff_a_minus_b": 1042.97,
+      "ci95": [
+        1034.1318,
+        1051.9593
+      ],
+      "p_raw": 0.0005,
+      "p_holm": 0.0025
+    }
+  },
+  "ablation_I_vs_Iminus": {
+    "h_a1_acc": {
+      "mean_a": 0.6867,
+      "mean_b": 0.6767,
+      "diff_a_minus_b": 0.01,
+      "ci95": [
+        -0.01,
+        0.03
+      ],
+      "p_raw": 0.414
+    },
+    "h_a2_brier": {
+      "mean_a": 0.1736,
+      "mean_b": 0.2032,
+      "diff_a_minus_b": -0.0296,
+      "ci95": [
+        -0.0453,
+        -0.014
+      ],
+      "p_raw": 0.0005
+    },
+    "h_a3_worst": {
+      "mean_a": 0.94,
+      "mean_b": 0.99,
+      "diff_a_minus_b": -0.05,
+      "ci95": [
+        -0.0767,
+        -0.0233
+      ],
+      "p_raw": 0.0005
+    },
+    "h_a3_missing": {
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff_a_minus_b": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0
+    },
+    "h_a4_chars": {
+      "mean_a": 2285.5633,
+      "mean_b": 2286.5633,
+      "diff_a_minus_b": -1.0,
+      "ci95": [
+        -1.0,
+        -1.0
+      ],
+      "p_raw": 0.0005
+    }
+  },
+  "I_vs_Jplus": {
+    "h_a1_acc": {
+      "mean_a": 0.6867,
+      "mean_b": 0.9567,
+      "diff_a_minus_b": -0.27,
+      "ci95": [
+        -0.32,
+        -0.22
+      ],
+      "p_raw": 0.0005
+    },
+    "h_a2_brier": {
+      "mean_a": 0.1736,
+      "mean_b": 0.1285,
+      "diff_a_minus_b": 0.0451,
+      "ci95": [
+        0.0266,
+        0.0621
+      ],
+      "p_raw": 0.0005
+    },
+    "h_a3_worst": {
+      "mean_a": 0.94,
+      "mean_b": 0.9967,
+      "diff_a_minus_b": -0.0567,
+      "ci95": [
+        -0.0833,
+        -0.0333
+      ],
+      "p_raw": 0.0005
+    },
+    "h_a3_missing": {
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff_a_minus_b": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0
+    },
+    "h_a4_chars": {
+      "mean_a": 2285.5633,
+      "mean_b": 1119.5,
+      "diff_a_minus_b": 1166.0633,
+      "ci95": [
+        1155.6121,
+        1177.3206
+      ],
+      "p_raw": 0.0005
+    }
+  },
+  "h_a5_inter_reader_agreement": {}
+}

@@ -1,0 +1,20 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Tuda
+
+The documentation, research reports, preregistrations, and written analyses in
+this repository are licensed under the Creative Commons Attribution 4.0
+International License.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:          https://creativecommons.org/licenses/by/4.0/
+
+Source code in this repository is licensed separately under the Apache
+License 2.0; see LICENSE.
+
+Third-party data and vendored libraries keep their own licences; see
+data/README.md and any LICENSE file inside vendored directories.

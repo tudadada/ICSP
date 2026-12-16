@@ -1,0 +1,31 @@
+{
+  "station": "USGS-073802512",
+  "start_utc_inclusive": "2026-01-01T00:00:00+00:00",
+  "end_utc_exclusive": "2026-11-26T00:00:00+00:00",
+  "mode": "historical_frozen_hackberry_model",
+  "hours": 7896,
+  "hours_with_input": 7896,
+  "hours_with_model": 5628,
+  "labeled_hours": 6639,
+  "positive_hours": 508,
+  "labeled_pass_hours": 161,
+  "positive_hours_in_pass": 0,
+  "baseline_recorded_hours": 0,
+  "baseline_alert_hours": 0,
+  "paired_labeled_hours": 0,
+  "paired_positive_hours": 0,
+  "paired_baseline_positive_hours_without_alert": 0,
+  "paired_positive_hours_in_pass": 0,
+  "paired_icsp_proposal_hours": 0,
+  "paired_baseline_alert_hours": 0,
+  "routes": {
+    "PROPOSE_ACTION": 1296,
+    "PASS": 161,
+    "LLM_DEEP_INSPECT": 6424,
+    "ESCALATE_MISSING": 15
+  },
+  "pass_pct": 2.039,
+  "positive_hours_in_pass_pct": 0.0,
+  "input_sha256": "66174895393dcf4ddec61111b8c9381c722b825659282930827f8c4421f3deb6",
+  "model_artifact_sha256": "06605b12089079719b8e50696b6828c738b35eee62c2d68587de6f5efaf3f26c"
+}

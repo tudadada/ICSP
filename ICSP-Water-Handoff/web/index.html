@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICSP · Bàn giao quan trắc nước</title>
+<style>
+:root{--ink:#143439;--secondary:#456266;--paper:#fff;--ground:#edf4f2;--line:#cedfdb;--accent:#096a60;--amber:#875012}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#123d3e;color:#f1fbf8;padding:30px max(20px,calc((100vw - 1200px)/2))}
+header strong{letter-spacing:.1em;color:#a7e8d6}h1{font-size:clamp(1.7rem,4vw,2.65rem);margin:6px 0}h2{font-size:1.16rem;margin:0 0 12px}
+p{margin:0 0 12px}main{max-width:1240px;margin:auto;padding:22px 20px 48px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:16px}
+.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px}.metric strong{font-size:1.55rem;display:block}
+.layout{display:grid;grid-template-columns:minmax(245px,1fr) minmax(0,2.1fr);gap:15px}.panel{min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+button,select,input,textarea,.link{font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:white;color:inherit}
+button,.link{cursor:pointer}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.queue{display:grid;gap:6px;max-height:62vh;overflow:auto;padding:3px}.queue button{text-align:left;width:100%}.queue button[aria-pressed=true]{border-color:var(--accent);background:#e5f4ee}
+.muted,small{color:var(--secondary)}.route{color:var(--accent);font-weight:700}.warn{color:var(--amber)}
+dl{margin:12px 0;display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;gap:5px 10px}dd{margin:0;overflow-wrap:anywhere}dt{color:var(--secondary)}
+table{border-collapse:collapse;width:100%;margin:13px 0;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}ul{padding-left:22px}
+form{display:grid;gap:9px;margin-top:16px}label input,label select,label textarea{display:block;width:100%;margin-top:4px}textarea{resize:vertical}
+details{margin-top:16px}summary{cursor:pointer}a{color:var(--accent)}.history li{margin-bottom:8px;overflow-wrap:anywhere}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.queue{max-height:220px}th,td{padding:6px}}
+</style>
+<header><strong>ICSP WATER HANDOFF</strong><h1>Bàn giao quan trắc nước</h1><p id="source">Đang đọc dữ liệu…</p></header>
+<main>
+<div class="bar"><p class="muted">Chế độ chạy song song · Phiếu và ý kiến người duyệt được ghi để đối chiếu</p><a class="link" href="/api/run" download="icsp-run.json">Tải báo cáo và nhật ký</a></div>
+<div class="stats" id="stats"></div>
+<div class="layout">
+<section class="panel"><h2>Phiếu bàn giao</h2>
+<label for="filter">Tình trạng</label>
+<select id="filter"><option value="pending">Chờ xem</option><option value="reviewed">Đã ghi ý kiến</option><option value="all">Tất cả</option></select>
+<div id="queue" class="queue"></div></section>
+<section class="panel" aria-label="Chi tiết phiếu">
+<div id="detail"></div>
+<form id="review" hidden>
+<h2>Ghi ý kiến người duyệt</h2>
+<label>Tên người xem <input id="operator" required maxlength="80" autocomplete="off"></label>
+<label>Kết quả <select id="outcome"><option value="acknowledged">Đã xem</option><option value="follow_up">Cần kiểm tra tiếp</option><option value="dismissed">Khép lại</option></select></label>
+<label>Ghi chú <textarea id="note" maxlength="1000" rows="2"></textarea></label>
+<div><button class="primary" type="submit">Lưu ý kiến</button></div>
+</form>
+<p id="status" role="status"></p>
+</section></div></main>
+<script>
+const ui = Object.fromEntries(["source","stats","filter","queue","detail","review","operator","outcome","note","status"].map(id=>[id,document.getElementById(id)]));
+const routes = {PASS:"Ghi nhận thường lệ", PROPOSE_ACTION:"Đề xuất người vận hành xem", LLM_DEEP_INSPECT:"Cần phân tích thêm", ESCALATE_MISSING:"Cần kiểm tra dữ liệu thiếu", DEGRADED_FALLBACK:"Luồng dự phòng", REJECT_INVALID:"Phiếu không hợp lệ"};
+const labels = {do:"Oxy hòa tan (mg/L)", temp:"Nhiệt độ (°C)", cond:"Độ dẫn (µS/cm)", ph:"pH", turb:"Độ đục (FNU)"};
+const outcomes = {acknowledged:"Đã xem",follow_up:"Cần kiểm tra tiếp",dismissed:"Khép lại"};
+const reasonLabels = {p_not_calibrated:"Xác suất chưa có cơ sở hiệu chỉnh phù hợp", low_observation_ratio:"Tỷ lệ chỉ số có dữ liệu thấp", moving_axes:"Có chỉ số sát ngưỡng", borderline_probability:"Xác suất sát ranh giới xử lý", high_flickering:"Trạng thái thay đổi nhiều lần", human_approval_required:"Cần người duyệt", calibrated_clear_signal:"Tín hiệu rõ theo bộ luật", all_safe_no_moving:"Đủ điều kiện ghi nhận thường lệ", sensor_stuck:"Có dấu hiệu cảm biến đứng số", hysteresis_hold:"Duy trì tuyến phân tích qua giai đoạn chuyển tiếp", conflict_low_model_high_danger:"Dự báo thấp nhưng nhiều chỉ số bất thường", conflict_high_model_zero_danger:"Dự báo cao dù chưa có chỉ số vượt ngưỡng"};
+const reviewable = new Set(["PROPOSE_ACTION","LLM_DEEP_INSPECT","ESCALATE_MISSING","DEGRADED_FALLBACK"]);
+let run, selected;
+function node(tag,text,className){
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ if(className)el.className=className;
+ return el;
+}
+function history(id){return run.reviews.filter(row=>row.id===id);}
+function stamp(value){return value.replace("T"," ").replace("+00:00"," UTC");}
+function render(){
+ const pending = run.records.filter(row=>reviewable.has(row.route)&&!history(row.id).length);
+ ui.stats.replaceChildren(...[["Giờ đánh giá",run.summary.hours],["Chờ xem",pending.length],["Giờ có đối chứng",run.summary.paired_labeled_hours],["Giờ nhận PASS",run.summary.routes.PASS||0]].map(([label,value])=>{
+   const card=node("div",undefined,"metric");card.append(node("strong",value),node("span",label));return card;
+ }));
+ const list=ui.filter.value==="pending"?pending:ui.filter.value==="reviewed"?run.records.filter(row=>history(row.id).length):run.records;
+ if(!list.some(row=>row.id===selected))selected=list.find(row=>row.route==="PROPOSE_ACTION")?.id??list[0]?.id;
+ ui.queue.replaceChildren(...list.map(row=>{
+   const b=node("button");b.type="button";b.setAttribute("aria-pressed",String(selected===row.id));
+   b.append(node("strong",routes[row.route]||row.route),document.createElement("br"),node("small",stamp(row.as_of)));
+   b.addEventListener("click",()=>{if(selected!==row.id){ui.note.value="";ui.status.textContent="";}selected=row.id;render();});return b;
+ }));
+ if(!list.length)ui.queue.append(node("p","Không có phiếu trong nhóm này.","muted"));
+ show(list.find(row=>row.id===selected));
+}
+function show(row){
+ ui.detail.replaceChildren();
+ ui.review.hidden=!row||!reviewable.has(row.route);
+ if(!row){ui.detail.append(node("h2","Chưa có phiếu để hiển thị"));return;}
+ ui.detail.append(node("h2",routes[row.route]||row.route),node("p",stamp(row.as_of)+" · "+row.route,"route"));
+ const list=node("ul");
+ for(const reason of row.reasons){
+   const [key,value]=reason.split(":");
+   list.append(node("li",(reasonLabels[key]||key)+(value?" ("+value+")":"")));
+ }
+ ui.detail.append(list);
+ const table=node("table"), head=node("tr");
+ for(const label of ["Chỉ số","Số đo","Trạng thái"])head.append(node("th",label));
+ const thead=node("thead");thead.append(head);table.append(thead);
+ const body=node("tbody"),net=row.payload.nets[0];
+ Object.entries(labels).forEach(([id,label],index)=>{
+   const tr=node("tr"),value=net.body?.[id]?.[0],state=net.code[index];
+   for(const text of [label,value==null?"—":String(value),{"0":"Trong ngưỡng","1":"Vượt ngưỡng","?":"Thiếu"}[state]])tr.append(node("td",text));
+   body.append(tr);
+ });
+ table.append(body);ui.detail.append(table);
+ const dl=node("dl"),d=row.decision,p=d.p_event;
+ const basis={raw:"Điểm thô",calibrated:"Đã hiệu chỉnh",reweighted:"Đã cân bằng lại"};
+ for(const [k,v] of [["Mô hình",d.model??"Chưa có"],["Xác suất / cơ sở",p==null?"Chưa có":(p*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+"% · "+(basis[d.p_basis]||d.p_basis)],["Từ điển",row.registry+" · "+row.reg_hash],["Bộ luật tại bên nhận",row.policy+" · "+row.policy_hash],["Cảnh báo hệ hiện tại",row.baseline_alert==null?"Chưa có đối chứng":row.baseline_alert?"Có":"Không"]]){
+   dl.append(node("dt",k),node("dd",v));
+ }
+ ui.detail.append(dl);
+ const a=node("a","Mở bản tin A2A JSON");a.href="/api/a2a/"+row.id;ui.detail.append(a);
+ const log=node("details");log.open=true;log.append(node("summary","Lịch sử người duyệt"));
+ const entries=node("ul",undefined,"history");
+ for(const item of history(row.id))entries.append(node("li",item.operator+" · "+outcomes[item.outcome]+" · "+stamp(item.recorded_at)+(item.note?" · "+item.note:"")));
+ log.append(entries.childElementCount?entries:node("p","Chưa ghi ý kiến.","muted"));
+ ui.detail.append(log);
+}
+async function readRun(){
+ const response=await fetch("/api/run");if(!response.ok)throw Error("Không đọc được phiên quan trắc.");
+ run=await response.json();
+ ui.source.textContent=run.summary.station+" · "+(run.source==="synthetic"?"Dữ liệu giả lập":"Dữ liệu CSV từ trạm");
+ render();
+}
+ui.filter.addEventListener("change",()=>{ui.note.value="";ui.status.textContent="";render();});
+ui.review.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=ui.review.querySelector("button");button.disabled=true;
+ let saved=false;
+ try{
+   const response=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:selected,operator:ui.operator.value,outcome:ui.outcome.value,note:ui.note.value})});
+   if(!response.ok)throw Error("Không lưu được. Hãy kiểm tra thông tin người xem.");
+   saved=true;ui.note.value="";ui.filter.value="reviewed";await readRun();ui.status.textContent="Đã lưu ý kiến.";
+ }catch(error){ui.status.textContent=saved?"Đã lưu ý kiến. Tải lại trang để xem lịch sử.":error.message;}
+ finally{button.disabled=false;}
+});
+readRun().catch(error=>{ui.status.textContent=error.message;});
+</script>
+</html>
+

@@ -114,13 +114,15 @@ def main():
     _load_env()
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="asi1-mini,asi1")
+    ap.add_argument("--base-url", default="")
+    ap.add_argument("--api-key-env", default="ASI1_API_KEY")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--pace", type=float, default=0.4, help="Sleep seconds before each request")
     ap.add_argument("--limit-cases", type=int, default=0, help="0 = all 600 cases")
     args = ap.parse_args()
 
-    api_key = os.environ["ASI1_API_KEY"]
-    base_url = os.environ.get("ASI1_BASE_URL", "https://api.asi1.ai/v1")
+    api_key = os.environ[args.api_key_env]
+    base_url = args.base_url or os.environ.get("ASI1_BASE_URL", "https://api.asi1.ai/v1")
     client = OpenAI(base_url=base_url, api_key=api_key)
 
     cases = [json.loads(line) for line in open(os.path.join(HERE, "exp_a_cases.jsonl"), "r", encoding="utf-8")]

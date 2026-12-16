@@ -57,7 +57,7 @@ class CoordinatorAgent:
         band = rr.get("action_band")
         return {
             "decision": "approved" if band in (1, 2) else "noted",
-            "reviewer": "operator_console",
+            "reviewer": "simulated_operator",
             "note": f"Reviewed action_band={band} for as_of={payload_v08.get('as_of')}",
             "reviewed_at": int(time.time()),
         }
@@ -126,14 +126,15 @@ class CoordinatorAgent:
 
 
 def start_http_server(coord: CoordinatorAgent, host: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
-    card = build_agent_card(
-        name="ICSP Coordinator B",
-        description="Deterministic ICSP v0.8/v0.9 Tier-1 coordinator over A2A v1.0",
-        url=f"http://{host}:{port}/a2a",
-        registries=[coord.reg],
-        policies=[coord.policy],
-        contexts=list(coord.ctx_store.values()),
-    )
+    def make_card(port):
+        return build_agent_card(
+            name="ICSP Coordinator B",
+            description="Deterministic ICSP v0.8/v0.9 Tier-1 coordinator over A2A v1.0",
+            url=f"http://{host}:{port}/a2a",
+            registries=[coord.reg],
+            policies=[coord.policy],
+            contexts=list(coord.ctx_store.values()),
+        )
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, format, *args):  # noqa: A002
@@ -141,7 +142,7 @@ def start_http_server(coord: CoordinatorAgent, host: str = "127.0.0.1", port: in
 
         def do_GET(self):  # noqa: N802
             if self.path == "/.well-known/agent-card.json":
-                body = json.dumps(card).encode("utf-8")
+                body = json.dumps(make_card(self.server.server_port)).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
