@@ -1,0 +1,12 @@
+ICSP
+Copyright 2026 Tuda
+
+This product includes software developed by Tuda.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Additional terms for documentation:
+  The specification documents (SPEC_ICSP_*.md) and the JSON Schemas
+  (*.schema.json), together with the research reports and preregistrations
+  in this repository, are additionally licensed under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0). See LICENSES/CC-BY-4.0.txt.
